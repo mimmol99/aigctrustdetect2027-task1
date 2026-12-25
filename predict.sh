@@ -1,5 +1,9 @@
 #!/bin/bash
-# Averages the class probabilities of the six models and writes submissions/phase2/prediction.json
+# Encoder probabilities, Gemma features and classifiers, then the final average in submissions/final/prediction.json
 set -e
 cd "$(dirname "$0")"
-python -u code/predict_t1.py --models xlmr_s42 mmbert_s42 mmbert_s43 bge_s42 eurobert_s42 eurobert_s43 --test data/task1/testp2.json --out phase2
+PY=${PY:-env/bin/python}; PY_GEMMA=${PY_GEMMA:-env-gemma/bin/python}
+$PY -u code/predict_t1.py --models xlmr_s42 mmbert_s42 mmbert_s43 bge_s42 eurobert_s42 eurobert_s43 --test data/task1/testp2.json --out encoders
+$PY_GEMMA -u code/lm_features.py test 0 1
+$PY -u code/lm_classifiers.py ALL
+$PY code/combine.py

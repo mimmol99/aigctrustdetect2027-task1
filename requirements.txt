@@ -1,0 +1,10 @@
+# Python 3.10
+torch==2.10.0
+transformers==4.50.0
+tokenizers==0.21.4
+numpy==2.2.6
+scikit-learn==1.7.2
+sentencepiece==0.2.2
+protobuf==5.29.6
+safetensors==0.8.0
+huggingface-hub==0.36.2

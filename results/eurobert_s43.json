@@ -1,0 +1,84 @@
+{
+ "args": {
+  "task": 1,
+  "model": "EuroBERT/EuroBERT-2.1B",
+  "name": "eurobert_s43",
+  "max_len": 1024,
+  "epochs": 3,
+  "bs": 16,
+  "lr": 1e-05,
+  "seed": 43,
+  "holdout_lang": "",
+  "len_beta": 2.0,
+  "limit": 0,
+  "no_save": false,
+  "dropout": null,
+  "specials": false,
+  "ckpt": true,
+  "mask": null,
+  "smooth": 0.0,
+  "aug_strip": 0.0,
+  "ema": 0.0
+ },
+ "history": [
+  {
+   "step": 3240,
+   "val": {
+    "macro_f1": 96.45,
+    "per_class": [
+     95.21,
+     99.48,
+     94.68
+    ],
+    "by_lang": {
+     "ar": 95.56,
+     "de": 96.24,
+     "en": 97.82,
+     "fr": 96.99,
+     "pt": 97.27,
+     "zh": 94.79
+    }
+   }
+  },
+  {
+   "step": 6480,
+   "val": {
+    "macro_f1": 97.98,
+    "per_class": [
+     97.12,
+     99.84,
+     96.99
+    ],
+    "by_lang": {
+     "ar": 97.83,
+     "de": 97.76,
+     "en": 98.65,
+     "fr": 97.5,
+     "pt": 97.97,
+     "zh": 98.14
+    }
+   }
+  },
+  {
+   "step": 9720,
+   "val": {
+    "macro_f1": 98.38,
+    "per_class": [
+     97.66,
+     99.92,
+     97.56
+    ],
+    "by_lang": {
+     "ar": 98.31,
+     "de": 97.97,
+     "en": 98.75,
+     "fr": 98.23,
+     "pt": 98.48,
+     "zh": 98.53
+    }
+   }
+  }
+ ],
+ "seconds": 9687.009833574295,
+ "max_mem_gb": 35.292588032
+}

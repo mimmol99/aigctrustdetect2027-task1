@@ -1,0 +1,83 @@
+{
+ "args": {
+  "task": 1,
+  "model": "jhu-clsp/mmBERT-base",
+  "name": "mmbert_s42",
+  "max_len": 1024,
+  "epochs": 3,
+  "bs": 16,
+  "lr": 3e-05,
+  "seed": 42,
+  "holdout_lang": "",
+  "len_beta": 2.0,
+  "limit": 0,
+  "no_save": false,
+  "dropout": null,
+  "specials": true,
+  "ckpt": false,
+  "smooth": 0.0,
+  "aug_strip": 0.3,
+  "ema": 0.0
+ },
+ "history": [
+  {
+   "step": 3240,
+   "val": {
+    "macro_f1": 96.51,
+    "per_class": [
+     95.2,
+     99.76,
+     94.57
+    ],
+    "by_lang": {
+     "ar": 96.75,
+     "de": 95.3,
+     "en": 97.61,
+     "fr": 96.86,
+     "pt": 96.96,
+     "zh": 95.69
+    }
+   }
+  },
+  {
+   "step": 6480,
+   "val": {
+    "macro_f1": 97.25,
+    "per_class": [
+     95.94,
+     99.84,
+     95.97
+    ],
+    "by_lang": {
+     "ar": 97.83,
+     "de": 95.41,
+     "en": 98.75,
+     "fr": 97.08,
+     "pt": 98.58,
+     "zh": 95.99
+    }
+   }
+  },
+  {
+   "step": 9720,
+   "val": {
+    "macro_f1": 98.38,
+    "per_class": [
+     97.74,
+     99.84,
+     97.56
+    ],
+    "by_lang": {
+     "ar": 98.19,
+     "de": 97.76,
+     "en": 98.96,
+     "fr": 98.12,
+     "pt": 98.78,
+     "zh": 98.44
+    }
+   }
+  }
+ ],
+ "seconds": 2232.99613404274,
+ "max_mem_gb": 14.113455104
+}

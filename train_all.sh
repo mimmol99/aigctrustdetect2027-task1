@@ -1,0 +1,13 @@
+#!/bin/bash
+# Trains the six models of the submission, one after the other. Each line is independent: run them in parallel if you have more GPUs.
+set -e
+cd "$(dirname "$0")"
+T="python -u code/train_doc.py --task 1 --len-beta 2"
+MM="--model jhu-clsp/mmBERT-base --lr 3e-5 --max-len 1024 --specials --aug-strip 0.3"
+EB="--model EuroBERT/EuroBERT-2.1B --lr 1e-5 --max-len 1024 --ckpt"
+$T --name xlmr_s42 --model FacebookAI/xlm-roberta-large --lr 1e-5 --max-len 512 --seed 42
+$T --name bge_s42 --model BAAI/bge-m3 --lr 1e-5 --max-len 512 --seed 42
+$T --name mmbert_s42 $MM --seed 42
+$T --name mmbert_s43 $MM --seed 43
+$T --name eurobert_s42 $EB --seed 42
+$T --name eurobert_s43 $EB --seed 43

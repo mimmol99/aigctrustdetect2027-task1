@@ -1,0 +1,83 @@
+{
+ "args": {
+  "task": 1,
+  "model": "FacebookAI/xlm-roberta-large",
+  "name": "xlmr_s42",
+  "max_len": 512,
+  "epochs": 3,
+  "bs": 16,
+  "lr": 1e-05,
+  "seed": 42,
+  "holdout_lang": "",
+  "len_beta": 2.0,
+  "limit": 0,
+  "no_save": false,
+  "dropout": null,
+  "specials": false,
+  "ckpt": false,
+  "smooth": 0.0,
+  "aug_strip": 0.0,
+  "ema": 0.0
+ },
+ "history": [
+  {
+   "step": 3240,
+   "val": {
+    "macro_f1": 93.94,
+    "per_class": [
+     92.2,
+     99.4,
+     90.22
+    ],
+    "by_lang": {
+     "ar": 93.82,
+     "de": 94.05,
+     "en": 96.77,
+     "fr": 95.61,
+     "pt": 93.87,
+     "zh": 89.64
+    }
+   }
+  },
+  {
+   "step": 6480,
+   "val": {
+    "macro_f1": 97.05,
+    "per_class": [
+     96.45,
+     99.07,
+     95.64
+    ],
+    "by_lang": {
+     "ar": 97.82,
+     "de": 95.61,
+     "en": 97.7,
+     "fr": 97.18,
+     "pt": 97.05,
+     "zh": 97.06
+    }
+   }
+  },
+  {
+   "step": 9720,
+   "val": {
+    "macro_f1": 97.75,
+    "per_class": [
+     97.36,
+     99.25,
+     96.64
+    ],
+    "by_lang": {
+     "ar": 97.94,
+     "de": 96.74,
+     "en": 98.44,
+     "fr": 97.81,
+     "pt": 97.46,
+     "zh": 98.14
+    }
+   }
+  }
+ ],
+ "seconds": 1756.9729330539703,
+ "max_mem_gb": 16.215835648
+}

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Trains the six models of the submission, one after the other. Each line is independent: run them in parallel if you have more GPUs.
+# Trains the models of the submission, one after the other. Each line is independent: run them in parallel if you have more GPUs.
 set -e
 cd "$(dirname "$0")"
 PY=${PY:-env/bin/python}; PY_GEMMA=${PY_GEMMA:-env-gemma/bin/python}
@@ -15,3 +15,6 @@ $T --name eurobert_s43 $EB --seed 43
 # Features of the frozen Gemma model for the training texts, in two parts. The classifiers on them are trained by predict.sh.
 $PY_GEMMA -u code/lm_features.py train 0 2
 $PY_GEMMA -u code/lm_features.py train 1 2
+# Gemma fine-tuned with LoRA, two seeds
+$PY_GEMMA -u code/lm_finetune.py train 42
+$PY_GEMMA -u code/lm_finetune.py train 43

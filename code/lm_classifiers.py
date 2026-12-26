@@ -20,7 +20,7 @@ idx, H, T = read("train"); y, lang = y[idx], lang[idx]; v = np.array([is_val(row
 tr = np.flatnonzero((lang != fold) & ~v); sets = {"val": np.flatnonzero((lang != fold) & v)}
 if fold != "ALL": sets["holdout"] = np.array([k for k in np.flatnonzero(lang == fold) if is_val("h" + rows[idx[k]][0], .34)])
 else:
-    _, Ht, Tt = read("test"); sets["test"] = np.arange(len(idx), len(idx) + len(Ht)); H = np.concatenate([H, Ht]); T += Tt
+    test_index, Ht, Tt = read("test"); sets["test"] = np.arange(len(idx), len(idx) + len(Ht)); H = np.concatenate([H, Ht]); T += Tt
 print(fold, "train", len(tr), {k: len(s) for k, s in sets.items()}, f"{time.time() - t0:.0f}s", flush=True)
 Y = torch.from_numpy(y).cuda(); out = {}
 # linear probes
@@ -70,4 +70,5 @@ for k, s in sets.items():
     if k != "test":
         out["label_" + k] = y[s]; out["row_" + k] = idx[s]
         print("RESULT", fold, k, {n: round(100 * f1_score(y[s], out[f"{n}_{k}"].argmax(1), average="macro"), 2) for n in ("probe", "seq")}, "mean of both", round(100 * f1_score(y[s], (out["probe_" + k] + out["seq_" + k]).argmax(1), average="macro"), 2), flush=True)
+if fold == "ALL": out["index_test"] = test_index
 np.savez_compressed(D / f"pred_{fold}.npz", **out); print("DONE", f"{time.time() - t0:.0f}s", flush=True)

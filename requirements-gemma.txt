@@ -1,4 +1,4 @@
-# Python 3.11, only for code/lm_features.py
+# Python 3.11, only for code/lm_features.py and code/lm_finetune.py
 torch==2.10.0
 transformers==5.19.0
 tokenizers==0.23.3
